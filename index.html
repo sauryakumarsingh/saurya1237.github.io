@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saurya Kumar Singh — Software Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0f1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: rgba(99,179,237,0.12);
+    --accent: #63b3ed;
+    --accent2: #4fd1c5;
+    --accent3: #f6ad55;
+    --text: #e2e8f0;
+    --muted: #718096;
+    --green: #68d391;
+    --font: 'Sora', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 6%; height: 60px;
+    background: rgba(11,15,26,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono); font-size: 15px; color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    letter-spacing: 0.03em; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* SECTIONS */
+  section { padding: 100px 8% 60px; max-width: 1100px; margin: 0 auto; }
+  section:first-of-type { padding-top: 140px; }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 80px; }
+  .hero-eyebrow {
+    font-family: var(--mono); font-size: 13px; color: var(--accent);
+    letter-spacing: 0.12em; margin-bottom: 16px;
+    opacity: 0; animation: fadeUp 0.6s 0.1s ease forwards;
+  }
+  .hero-name {
+    font-size: clamp(42px, 7vw, 80px); font-weight: 700; line-height: 1.05;
+    letter-spacing: -0.02em; margin-bottom: 12px;
+    opacity: 0; animation: fadeUp 0.6s 0.2s ease forwards;
+  }
+  .hero-name span { color: var(--accent); }
+  .hero-role {
+    font-size: clamp(18px, 3vw, 26px); font-weight: 300; color: var(--muted);
+    margin-bottom: 24px;
+    opacity: 0; animation: fadeUp 0.6s 0.3s ease forwards;
+  }
+  .hero-desc {
+    max-width: 560px; font-size: 15px; color: var(--muted); line-height: 1.8;
+    margin-bottom: 36px;
+    opacity: 0; animation: fadeUp 0.6s 0.4s ease forwards;
+  }
+  .hero-badges {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px;
+    opacity: 0; animation: fadeUp 0.6s 0.45s ease forwards;
+  }
+  .badge {
+    font-family: var(--mono); font-size: 12px; padding: 5px 12px;
+    border: 1px solid var(--border); border-radius: 4px; color: var(--accent2);
+    background: rgba(79,209,197,0.06);
+  }
+  .hero-cta {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.6s 0.5s ease forwards;
+  }
+  .btn {
+    font-family: var(--font); font-size: 14px; font-weight: 600;
+    padding: 12px 28px; border-radius: 6px; cursor: pointer;
+    text-decoration: none; transition: all 0.2s; display: inline-block;
+  }
+  .btn-primary {
+    background: var(--accent); color: #0b0f1a; border: none;
+  }
+  .btn-primary:hover { background: #90cdf4; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: var(--accent);
+    border: 1px solid var(--accent);
+  }
+  .btn-outline:hover { background: rgba(99,179,237,0.1); transform: translateY(-1px); }
+
+  /* HERO STATS */
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 60px; padding-top: 40px;
+    border-top: 1px solid var(--border);
+    opacity: 0; animation: fadeUp 0.6s 0.6s ease forwards;
+  }
+  .stat-num { font-size: 32px; font-weight: 700; color: var(--accent); display: block; line-height: 1; }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* SECTION HEADER */
+  .sec-header { margin-bottom: 48px; }
+  .sec-eyebrow {
+    font-family: var(--mono); font-size: 12px; color: var(--accent);
+    letter-spacing: 0.12em; margin-bottom: 8px;
+  }
+  .sec-title { font-size: clamp(26px, 4vw, 38px); font-weight: 700; letter-spacing: -0.01em; }
+  .sec-line {
+    width: 48px; height: 3px; background: var(--accent);
+    border-radius: 2px; margin-top: 12px;
+  }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .about-text p { color: var(--muted); font-size: 15px; line-height: 1.9; margin-bottom: 16px; }
+  .about-info { display: flex; flex-direction: column; gap: 16px; }
+  .info-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px;
+  }
+  .info-card-label { font-size: 11px; color: var(--accent); font-family: var(--mono); letter-spacing: 0.1em; margin-bottom: 6px; }
+  .info-card-value { font-size: 14px; color: var(--text); }
+
+  /* EXPERIENCE */
+  .exp-list { display: flex; flex-direction: column; gap: 4px; }
+  .exp-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 28px 32px;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .exp-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px; background: var(--accent); border-radius: 2px 0 0 2px;
+  }
+  .exp-card:hover { border-color: rgba(99,179,237,0.3); transform: translateX(4px); }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; flex-wrap: wrap; gap: 8px; }
+  .exp-title { font-size: 17px; font-weight: 600; color: var(--text); }
+  .exp-period { font-family: var(--mono); font-size: 12px; color: var(--accent); padding: 3px 10px; background: rgba(99,179,237,0.08); border-radius: 4px; }
+  .exp-company { font-size: 13px; color: var(--accent2); margin-bottom: 16px; }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .exp-bullets li { font-size: 14px; color: var(--muted); padding-left: 20px; position: relative; line-height: 1.7; }
+  .exp-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 11px; top: 3px; }
+  .exp-bullets li strong { color: var(--text); font-weight: 600; }
+  .exp-connector { width: 2px; height: 24px; background: var(--border); margin-left: 40px; }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .project-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 28px; display: flex; flex-direction: column;
+    transition: all 0.25s; cursor: default;
+  }
+  .project-card:hover { border-color: rgba(99,179,237,0.35); transform: translateY(-4px); background: var(--surface2); }
+  .project-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+  .project-icon { font-size: 22px; }
+  .project-date { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .project-name { font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .project-desc { font-size: 13.5px; color: var(--muted); line-height: 1.75; margin-bottom: 20px; flex: 1; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+  .tag { font-family: var(--mono); font-size: 11px; padding: 3px 9px; border-radius: 4px; background: rgba(99,179,237,0.08); color: var(--accent); border: 1px solid rgba(99,179,237,0.15); }
+  .tag-green { background: rgba(104,211,145,0.08); color: var(--green); border-color: rgba(104,211,145,0.15); }
+  .tag-amber { background: rgba(246,173,85,0.08); color: var(--accent3); border-color: rgba(246,173,85,0.15); }
+  .project-highlight {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, var(--surface) 0%, var(--surface2) 100%);
+    border-color: rgba(99,179,237,0.25);
+  }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .skill-group {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px;
+  }
+  .skill-group-title {
+    font-family: var(--mono); font-size: 12px; color: var(--accent);
+    letter-spacing: 0.1em; margin-bottom: 16px; padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-pill {
+    font-size: 12.5px; padding: 5px 12px; border-radius: 20px;
+    background: var(--surface2); color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .skill-pill.go { color: var(--accent); border-color: rgba(99,179,237,0.25); background: rgba(99,179,237,0.06); }
+  .skill-pill.db { color: var(--accent2); border-color: rgba(79,209,197,0.25); background: rgba(79,209,197,0.06); }
+  .skill-pill.tool { color: var(--accent3); border-color: rgba(246,173,85,0.25); background: rgba(246,173,85,0.06); }
+
+  /* EDUCATION & CERTS */
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .edu-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px;
+  }
+  .edu-degree { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .edu-school { font-size: 13px; color: var(--accent2); margin-bottom: 4px; }
+  .edu-meta { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .edu-grade { display: inline-block; margin-top: 10px; padding: 3px 10px; background: rgba(104,211,145,0.1); color: var(--green); border-radius: 4px; font-size: 12px; font-family: var(--mono); }
+
+  /* CONTACT */
+  .contact-box {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 48px; text-align: center;
+  }
+  .contact-title { font-size: 28px; font-weight: 700; margin-bottom: 12px; }
+  .contact-sub { color: var(--muted); font-size: 15px; margin-bottom: 32px; }
+  .contact-links { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 14px; color: var(--accent); text-decoration: none;
+    padding: 10px 20px; border: 1px solid var(--border);
+    border-radius: 8px; transition: all 0.2s; background: var(--surface2);
+    font-family: var(--mono);
+  }
+  .contact-link:hover { border-color: var(--accent); background: rgba(99,179,237,0.08); }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 40px 8%;
+    border-top: 1px solid var(--border);
+    font-size: 13px; color: var(--muted); font-family: var(--mono);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    section { padding: 80px 5% 40px; }
+    .about-grid, .edu-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; }
+    .exp-card { padding: 20px; }
+    nav { padding: 0 4%; }
+    .nav-links { gap: 16px; }
+    .contact-box { padding: 32px 20px; }
+  }
+  @media (max-width: 500px) {
+    .nav-links li:nth-child(n+4) { display: none; }
+    .hero-stats { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">saurya.dev</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-eyebrow">// software engineer</div>
+  <h1 class="hero-name">Saurya Kumar<br><span>Singh</span></h1>
+  <p class="hero-role">Go (Golang) · REST APIs · React · MySQL</p>
+  <p class="hero-desc">
+    Building scalable backend systems with ~3 years of experience. Passionate about Go's concurrency model, clean API design, and squeezing performance out of databases.
+  </p>
+  <div class="hero-badges">
+    <span class="badge">Goroutines & Channels</span>
+    <span class="badge">REST API Design</span>
+    <span class="badge">MySQL Optimization</span>
+    <span class="badge">Worker Pools</span>
+    <span class="badge">JWT Auth & RBAC</span>
+    <span class="badge">Docker</span>
+  </div>
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-primary">View Projects</a>
+    <a href="#contact" class="btn btn-outline">Get In Touch</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <span class="stat-num">3</span>
+      <div class="stat-label">Years experience</div>
+    </div>
+    <div>
+      <span class="stat-num">94%</span>
+      <div class="stat-label">Query improvement</div>
+    </div>
+    <div>
+      <span class="stat-num">100K+</span>
+      <div class="stat-label">Records optimized</div>
+    </div>
+    <div>
+      <span class="stat-num">4</span>
+      <div class="stat-label">Go projects built</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-header reveal">
+    <div class="sec-eyebrow">// 01. about</div>
+    <h2 class="sec-title">Who I Am</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm a Software Engineer based in Patna, Bihar with ~3 years of experience designing and building backend systems and web applications. Currently working at Orange Business Services through Teamlease Services in Gurgaon.</p>
+      <p>I transitioned into Go (Golang) with a deep focus on idiomatic patterns — Goroutines, Channels, WaitGroups, middleware chaining, and worker pool architectures. I've used these to build real production systems, not just toy projects.</p>
+      <p>My strongest achievement has been a <strong style="color: var(--text);">94% database query improvement</strong> — reducing a 100K+ record hierarchy lookup from 2 minutes to under 20 seconds using recursive CTEs and composite indexing.</p>
+    </div>
+    <div class="about-info reveal">
+      <div class="info-card">
+        <div class="info-card-label">Location</div>
+        <div class="info-card-value">Patna, Bihar, India</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Current Role</div>
+        <div class="info-card-value">Associate Software Engineer<br><span style="color: var(--muted); font-size: 13px;">Orange Business Services via Teamlease</span></div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Email</div>
+        <div class="info-card-value" style="color: var(--accent);">saurya1237@gmail.com</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Phone</div>
+        <div class="info-card-value">+91 9797966625</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Languages</div>
+        <div class="info-card-value">English (Professional) · Hindi (Native)</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Interests</div>
+        <div class="info-card-value">Cricket · Music</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-header reveal">
+    <div class="sec-eyebrow">// 02. experience</div>
+    <h2 class="sec-title">Work History</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="exp-list">
+    <div class="exp-card reveal">
+      <div class="exp-header">
+        <div class="exp-title">Associate Software Engineer</div>
+        <div class="exp-period">Aug 2023 – Present</div>
+      </div>
+      <div class="exp-company">Teamlease Services (Orange Business Services) · Gurgaon</div>
+      <ul class="exp-bullets">
+        <li>Optimized MySQL queries for Employee Hierarchy API, reducing data retrieval from <strong>2 min → under 20 sec</strong> for 100K+ records — a <strong>94% improvement</strong></li>
+        <li>Designed and developed RESTful backend services using Go's <strong>net/http</strong>, structured JSON responses, and middleware chaining</li>
+        <li>Built <strong>ChangeCalendar</strong> — visualizes and manages trouble tickets with real-time filtering and in-place edit forms</li>
+        <li>Developed <strong>IssueReporter</strong> — centralized bug-reporting platform with Jira integration, RBAC (Admin/Developer), and full application lifecycle management</li>
+        <li>Implemented cron-based background jobs using <strong>time.Ticker</strong> and worker pools for scheduled email reminders and ICS/iCal calendar generation</li>
+        <li>Participated in Agile sprints, code reviews, and technical documentation</li>
+      </ul>
+    </div>
+    <div class="exp-connector"></div>
+    <div class="exp-card reveal">
+      <div class="exp-header">
+        <div class="exp-title">Software Engineering Intern</div>
+        <div class="exp-period">Jan 2023 – Jul 2023</div>
+      </div>
+      <div class="exp-company">Orange Business Services · Gurgaon</div>
+      <ul class="exp-bullets">
+        <li>Contributed to full-stack REST API features; learned enterprise codebase patterns and deployment workflows</li>
+        <li>Assisted in debugging and testing, contributing to a measurable reduction in reported issues</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-header reveal">
+    <div class="sec-eyebrow">// 03. projects</div>
+    <h2 class="sec-title">What I've Built</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="projects-grid">
+
+    <!-- Concurrent Email Dispatcher — Featured -->
+    <div class="project-card project-highlight reveal">
+      <div class="project-top">
+        <div class="project-icon">⚡</div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span style="font-size:11px;padding:3px 8px;background:rgba(99,179,237,0.15);color:var(--accent);border-radius:4px;font-family:var(--mono);">Featured</span>
+          <div class="project-date">Jan 2025 – Present</div>
+        </div>
+      </div>
+      <div class="project-name">Concurrent Email Dispatcher</div>
+      <div class="project-desc">
+        High-performance concurrent email dispatch system built with Go's producer-consumer pattern. A single producer Goroutine streams recipients from a CSV file into a buffered channel, consumed by 3 parallel worker Goroutines. Uses sync.WaitGroup for graceful lifecycle coordination — zero dropped messages. SMTP delivery to a Docker-hosted Mailpit instance with proper headers, per-recipient error handling, and clean resource teardown.
+      </div>
+      <div class="project-tags">
+        <span class="tag go">Goroutines</span>
+        <span class="tag go">Channels</span>
+        <span class="tag go">sync.WaitGroup</span>
+        <span class="tag go">SMTP</span>
+        <span class="tag go">CSV Parsing</span>
+        <span class="tag tool">Docker</span>
+        <span class="tag tool">Mailpit</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-top">
+        <div class="project-icon">📅</div>
+        <div class="project-date">Oct 2024 – Present</div>
+      </div>
+      <div class="project-name">ChangeCalendar</div>
+      <div class="project-desc">
+        Full-stack trouble ticket management system. Backend REST API in Go with net/http, serving ticket data with real-time filtering by date, status, and priority. Optimized MySQL schema with indexing strategies. Clean struct-based JSON serialization and in-place edit endpoints with input validation.
+      </div>
+      <div class="project-tags">
+        <span class="tag go">Go</span>
+        <span class="tag go">net/http</span>
+        <span class="tag db">MySQL</span>
+        <span class="tag">React</span>
+        <span class="tag db">database/sql</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-top">
+        <div class="project-icon">🏢</div>
+        <div class="project-date">Jun 2024 – Sep 2024</div>
+      </div>
+      <div class="project-name">Employee Hierarchy API</div>
+      <div class="project-desc">
+        Hierarchical employee data REST API with recursive query optimization — 94% improvement (2 min → 20 sec for 100K+ records). Scheduled background workers using time.Ticker and Goroutines for email reminders. Go Channels prevent race conditions in concurrent scheduling. DB connection pooling for high concurrency.
+      </div>
+      <div class="project-tags">
+        <span class="tag go">Go</span>
+        <span class="tag go">time.Ticker</span>
+        <span class="tag go">Goroutines</span>
+        <span class="tag db">MySQL</span>
+        <span class="tag db">Recursive CTE</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-top">
+        <div class="project-icon">🐛</div>
+        <div class="project-date">Jan 2024 – May 2024</div>
+      </div>
+      <div class="project-name">IssueReporter</div>
+      <div class="project-desc">
+        Centralized bug and feature-request platform with JWT authentication middleware and RBAC (Admin & Developer roles) enforced at middleware level. Jira Issue Collector integration via Go's http.Client. Clean separation of routing, business logic, and data access layers.
+      </div>
+      <div class="project-tags">
+        <span class="tag go">Go</span>
+        <span class="tag go">JWT Auth</span>
+        <span class="tag go">RBAC</span>
+        <span class="tag">React</span>
+        <span class="tag db">MySQL</span>
+        <span class="tag tool">Jira API</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-header reveal">
+    <div class="sec-eyebrow">// 04. skills</div>
+    <h2 class="sec-title">Tech Stack</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-group reveal">
+      <div class="skill-group-title">GO (GOLANG)</div>
+      <div class="skill-pills">
+        <span class="skill-pill go">net/http</span>
+        <span class="skill-pill go">Goroutines</span>
+        <span class="skill-pill go">Channels</span>
+        <span class="skill-pill go">sync.WaitGroup</span>
+        <span class="skill-pill go">Worker Pools</span>
+        <span class="skill-pill go">time.Ticker</span>
+        <span class="skill-pill go">encoding/json</span>
+        <span class="skill-pill go">database/sql</span>
+        <span class="skill-pill go">os/io</span>
+        <span class="skill-pill go">SMTP</span>
+        <span class="skill-pill go">Go Modules</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">BACKEND & API</div>
+      <div class="skill-pills">
+        <span class="skill-pill">REST API Design</span>
+        <span class="skill-pill">Middleware</span>
+        <span class="skill-pill">JWT Auth</span>
+        <span class="skill-pill">RBAC</span>
+        <span class="skill-pill">Cron Jobs</span>
+        <span class="skill-pill">Background Workers</span>
+        <span class="skill-pill">Producer-Consumer</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">DATABASE</div>
+      <div class="skill-pills">
+        <span class="skill-pill db">MySQL</span>
+        <span class="skill-pill db">Query Optimization</span>
+        <span class="skill-pill db">Indexing</span>
+        <span class="skill-pill db">Schema Design</span>
+        <span class="skill-pill db">Recursive CTE</span>
+        <span class="skill-pill db">Connection Pooling</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">FRONTEND</div>
+      <div class="skill-pills">
+        <span class="skill-pill">React.js</span>
+        <span class="skill-pill">JavaScript ES6+</span>
+        <span class="skill-pill">HTML5</span>
+        <span class="skill-pill">CSS3</span>
+        <span class="skill-pill">Jest</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">TOOLS & DEVOPS</div>
+      <div class="skill-pills">
+        <span class="skill-pill tool">Git</span>
+        <span class="skill-pill tool">GitLab</span>
+        <span class="skill-pill tool">Docker</span>
+        <span class="skill-pill tool">Postman</span>
+        <span class="skill-pill tool">Jira</span>
+        <span class="skill-pill tool">Confluence</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">METHODOLOGY</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Agile / Scrum</span>
+        <span class="skill-pill">Code Review</span>
+        <span class="skill-pill">Technical Documentation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="sec-header reveal">
+    <div class="sec-eyebrow">// 05. education</div>
+    <h2 class="sec-title">Academic Background</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <div class="edu-degree">B.Tech — Computer Science & Engineering</div>
+      <div class="edu-school">Shri Mata Vaishno Devi University (SMVDU)</div>
+      <div class="edu-meta">Jul 2019 – Jul 2023</div>
+      <div class="edu-grade">CGPA: 7.89 / 10</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-degree">12th Grade — Science</div>
+      <div class="edu-school">Jyoti Kunwar College (BSEB)</div>
+      <div class="edu-meta">2019</div>
+      <div class="edu-grade">82%</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-degree">10th Grade</div>
+      <div class="edu-school">St. Joseph's Public School (CBSE)</div>
+      <div class="edu-meta">2017</div>
+      <div class="edu-grade">10 CGPA</div>
+    </div>
+    <div class="edu-card reveal" style="border-color: rgba(246,173,85,0.2);">
+      <div class="edu-degree" style="font-size:14px;">Operating System and You: Becoming a Power User</div>
+      <div class="edu-school">Coursera — Google IT Support</div>
+      <div class="edu-meta" style="margin-top:8px;">Certification</div>
+      <div class="edu-grade" style="background:rgba(246,173,85,0.1);color:var(--accent3);">Completed</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-box reveal">
+    <h2 class="contact-title">Let's Connect</h2>
+    <p class="contact-sub">Open to new opportunities, collaborations, or just a good tech conversation.</p>
+    <div class="contact-links">
+      <a href="mailto:saurya1237@gmail.com" class="contact-link">✉ saurya1237@gmail.com</a>
+      <a href="tel:+919797966625" class="contact-link">☏ +91 9797966625</a>
+      <a href="https://www.linkedin.com/in/saurya-kumar-singh-4622aa215/" target="_blank" class="contact-link">in LinkedIn</a>
+      <a href="https://github.com/sauryakumarsingh" target="_blank" class="contact-link">⌥ GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span style="color:var(--accent);">Saurya Kumar Singh</span> · Built with HTML, CSS & JS · Patna, Bihar
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 60);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
